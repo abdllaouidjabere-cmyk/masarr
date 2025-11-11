@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحدي البالونات الثلاث - لعبة تدريبية تفاعلية</title>
+    <title>مسار - لعبة تدريبية تفاعلية</title>
     <style>
         /* التصميم الأساسي */
         :root {
             --primary-yellow: #FFD166;
             --primary-blue: #118AB2;
-            --primary-red: #EF476F;
             --dark-color: #073B4C;
             --light-color: #F8F9FA;
         }
@@ -36,7 +35,7 @@
         header {
             text-align: center;
             padding: 40px 0;
-            background: linear-gradient(135deg, var(--primary-yellow), var(--primary-blue), var(--primary-red));
+            background: linear-gradient(135deg, var(--primary-yellow), var(--primary-blue));
             color: white;
             border-radius: 10px;
             margin-bottom: 30px;
@@ -96,10 +95,6 @@
         
         .stage-2 {
             background-color: var(--primary-blue);
-        }
-        
-        .stage-3 {
-            background-color: var(--primary-red);
         }
         
         .stage-icon {
@@ -190,7 +185,7 @@
         
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, var(--primary-yellow), var(--primary-red));
+            background: linear-gradient(90deg, var(--primary-yellow), var(--primary-blue));
             width: 0%;
             transition: width 0.5s;
         }
@@ -234,7 +229,7 @@
         }
         
         .score-3 {
-            background-color: var(--primary-red);
+            background-color: #4CAF50;
         }
         
         .score-value {
@@ -262,46 +257,29 @@
 <body>
     <div class="container">
         <header>
-            <h1>🧠 تحدي البالونات الثلاث</h1>
+            <h1>مسار</h1>
             <p>لعبة تدريبية تفاعلية لتطوير مهارات العمل الأساسية</p>
         </header>
         
         <section class="section">
-            <h2>🎯 عن اللعبة</h2>
-            <p>تحدي البالونات الثلاث هي لعبة تدريبية تفاعلية تهدف إلى تقييم وتطوير ثلاث مهارات أساسية في بيئة العمل:</p>
-            <ul style="padding-right: 20px; margin-bottom: 20px;">
-                <li>قوة التركيز والانتباه</li>
-                <li>القدرة على تحمّل ضغط العمل</li>
-                <li>مهارة التعاون والعمل الجماعي</li>
-            </ul>
-            <p>تم تصميم اللعبة بطريقة مرحة وسهلة الاستخدام، بحيث يعيش الموظف تجربة واقعية لاختبار نفسه في مواقف تشبه تحديات بيئة العمل اليومية.</p>
-        </section>
-        
-        <section class="section">
-            <h2>🧩 مراحل اللعبة</h2>
+            <h2>مراحل اللعبة</h2>
             <div class="stages-container">
                 <div class="stage-card stage-1" onclick="startStage(1)">
                     <div class="stage-icon">🟡</div>
-                    <h3>بالونة التركيز</h3>
+                    <h3>مرحلة التركيز</h3>
                     <p>اختبر قدرتك على التركيز والانتباه للتفاصيل الدقيقة</p>
                 </div>
                 
                 <div class="stage-card stage-2" onclick="startStage(2)">
                     <div class="stage-icon">🔵</div>
-                    <h3>بالونة الضغط</h3>
+                    <h3>مرحلة الضغط</h3>
                     <p>قياس مدى قدرتك على تحمّل الضغط والسيطرة على تصرفاتك</p>
-                </div>
-                
-                <div class="stage-card stage-3" onclick="startStage(3)">
-                    <div class="stage-icon">🔴</div>
-                    <h3>بالونة الفريق</h3>
-                    <p>اختبار مهارة التعاون والعمل الجماعي مع الزملاء</p>
                 </div>
             </div>
         </section>
         
         <div id="gameArea" class="game-area">
-            <h2 id="stageTitle">مرحلة بالونة التركيز</h2>
+            <h2 id="stageTitle">مرحلة التركيز</h2>
             <p id="stageDescription">الهدف: نفخ البالون حتى يصل إلى الحجم المطلوب دون تجاوزه</p>
             
             <div class="balloon-container">
@@ -313,11 +291,9 @@
                 <div class="progress-bar" id="progressBar"></div>
             </div>
             
-            <!-- إزالة النسبة المئوية من بالونة التركيز -->
-            <p id="sizeInfo" style="display: none;">الحجم الحالي: <span id="currentSize">0</span>% | الهدف: <span id="targetSize">75</span>%</p>
+            <p id="sizeInfo" style="display: none;">الحجم الحالي: <span id="currentSize">0</span>% | الهدف: <span id="targetSize">60</span>%</p>
             
-            <!-- تغيير الوقت إلى 6 ثواني في بالونة الضغط -->
-            <div class="timer" id="timer">الوقت المتبقي: 6 ثانية</div>
+            <div class="timer" id="timer">الوقت المتبقي: 10 ثانية</div>
             
             <div class="controls">
                 <button id="inflateBtn" onclick="inflateBalloon()">نفخ البالون</button>
@@ -342,9 +318,9 @@
                 </div>
                 
                 <div class="score-item score-3">
-                    <h3>🤝 العمل الجماعي</h3>
-                    <div class="score-value" id="teamworkScore">0%</div>
-                    <p>مهارات التعاون والعمل مع الفريق</p>
+                    <h3>🏆 المجموع النهائي</h3>
+                    <div class="score-value" id="totalScore">0%</div>
+                    <p>المجموع الكلي لأدائك</p>
                 </div>
             </div>
             
@@ -358,10 +334,12 @@
         // المتغيرات العامة للعبة
         let currentStage = 0;
         let balloonSize = 0;
-        let targetSize = 75;
+        let targetSize = 60; // مرحلة التركيز 60%
         let gameActive = false;
-        let timerValue = 6; // تغيير الوقت إلى 6 ثواني
+        let timerValue = 10; // مرحلة الضغط 10 ثواني
         let timerInterval;
+        let focusResult = 0;
+        let pressureResult = 0;
         
         // عناصر DOM
         const gameArea = document.getElementById('gameArea');
@@ -375,7 +353,7 @@
         const stageDescription = document.getElementById('stageDescription');
         const focusScore = document.getElementById('focusScore');
         const pressureScore = document.getElementById('pressureScore');
-        const teamworkScore = document.getElementById('teamworkScore');
+        const totalScore = document.getElementById('totalScore');
         const sizeInfo = document.getElementById('sizeInfo');
         
         // بدء مرحلة اللعبة
@@ -387,33 +365,24 @@
             // إعداد المرحلة حسب النوع
             switch(stage) {
                 case 1: // مرحلة التركيز
-                    stageTitle.textContent = '🟡 مرحلة بالونة التركيز';
-                    stageDescription.textContent = 'الهدف: نفخ البالون حتى يصل إلى الحجم المطلوب دون تجاوزه';
-                    targetSize = 75;
+                    stageTitle.textContent = '🟡 مرحلة التركيز';
+                    stageDescription.textContent = 'الهدف: نفخ البالون حتى يصل إلى الحجم المطلوب (60%) دون تجاوزه';
+                    targetSize = 60; // مرحلة التركيز 60%
                     targetSizeElement.textContent = targetSize;
                     timerElement.style.display = 'none';
-                    sizeInfo.style.display = 'none'; // إخفاء النسبة المئوية
+                    sizeInfo.style.display = 'none';
                     break;
                     
                 case 2: // مرحلة الضغط
-                    stageTitle.textContent = '🔵 مرحلة بالونة الضغط';
-                    stageDescription.textContent = 'الهدف: نفخ البالون حتى يصل إلى الحجم المطلوب في وقت محدود (6 ثواني)';
-                    targetSize = 75;
+                    stageTitle.textContent = '🔵 مرحلة الضغط';
+                    stageDescription.textContent = 'الهدف: نفخ البالون حتى يصل إلى الحجم المطلوب (60%) في وقت محدود (10 ثواني)';
+                    targetSize = 60; // مرحلة الضغط 60%
                     targetSizeElement.textContent = targetSize;
-                    timerValue = 6; // تغيير الوقت إلى 6 ثواني
+                    timerValue = 10; // مرحلة الضغط 10 ثواني
                     timerElement.textContent = `الوقت المتبقي: ${timerValue} ثانية`;
                     timerElement.style.display = 'block';
-                    sizeInfo.style.display = 'block'; // إظهار النسبة المئوية
+                    sizeInfo.style.display = 'block';
                     startTimer();
-                    break;
-                    
-                case 3: // مرحلة العمل الجماعي
-                    stageTitle.textContent = '🔴 مرحلة بالونة الفريق';
-                    stageDescription.textContent = 'الهدف: نفخ البالون بالتناوب مع أعضاء الفريق للوصول إلى الحجم المطلوب';
-                    targetSize = 75;
-                    targetSizeElement.textContent = targetSize;
-                    timerElement.style.display = 'none';
-                    sizeInfo.style.display = 'block'; // إظهار النسبة المئوية
                     break;
             }
             
@@ -438,9 +407,6 @@
                     break;
                 case 2: // الضغط - زيادة متوسطة مع الوقت المحدود
                     increment = 8;
-                    break;
-                case 3: // الفريق - زيادة متغيرة حسب التناوب
-                    increment = Math.floor(Math.random() * 10) + 5;
                     break;
             }
             
@@ -501,51 +467,45 @@
             clearInterval(timerInterval);
             
             // حساب النتائج
-            let focus = 0;
-            let pressure = 0;
-            let teamwork = 0;
-            
             switch(currentStage) {
                 case 1: // التركيز
-                    focus = success ? 100 : Math.max(0, 100 - Math.abs(balloonSize - targetSize) * 2);
-                    pressure = 0;
-                    teamwork = 0;
+                    focusResult = success ? 100 : Math.max(0, 100 - Math.abs(balloonSize - targetSize) * 2);
                     break;
                     
                 case 2: // الضغط
-                    focus = Math.max(0, 100 - Math.abs(balloonSize - targetSize) * 2);
-                    pressure = success ? 100 : Math.max(0, 50 + (balloonSize / 2));
-                    teamwork = 0;
-                    break;
-                    
-                case 3: // الفريق
-                    focus = Math.max(0, 100 - Math.abs(balloonSize - targetSize) * 2);
-                    pressure = 0;
-                    teamwork = success ? 100 : Math.max(0, 50 + (balloonSize / 2));
+                    pressureResult = success ? 100 : Math.max(0, 50 + (balloonSize / 2));
                     break;
             }
             
-            // عرض النتائج
-            focusScore.textContent = `${Math.round(focus)}%`;
-            pressureScore.textContent = `${Math.round(pressure)}%`;
-            teamworkScore.textContent = `${Math.round(teamwork)}%`;
-            
-            // إظهار رسالة النتيجة
-            if (success) {
-                alert('🎉 مبروك! لقد نجحت في تحقيق الهدف');
-            } else {
-                if (balloonSize >= 100) {
-                    alert('💥 انفجرت البالونة! حاول مرة أخرى');
-                } else if (timerValue <= 0) {
-                    alert('⏰ انتهى الوقت! حاول مرة أخرى');
+            // إذا كانت هذه هي المرحلة الثانية، احسب المجموع النهائي
+            if (currentStage === 2) {
+                const total = Math.round((focusResult + pressureResult) / 2);
+                
+                // عرض النتائج
+                focusScore.textContent = `${Math.round(focusResult)}%`;
+                pressureScore.textContent = `${Math.round(pressureResult)}%`;
+                totalScore.textContent = `${total}%`;
+                
+                // إظهار رسالة النتيجة
+                if (success) {
+                    alert('🎉 مبروك! لقد أكملت جميع المراحل بنجاح');
                 } else {
-                    alert('❌ لم تصل إلى الهدف المطلوب! حاول مرة أخرى');
+                    if (balloonSize >= 100) {
+                        alert('💥 انفجرت البالونة! حاول مرة أخرى');
+                    } else if (timerValue <= 0) {
+                        alert('⏰ انتهى الوقت! حاول مرة أخرى');
+                    } else {
+                        alert('❌ لم تصل إلى الهدف المطلوب! حاول مرة أخرى');
+                    }
                 }
+                
+                // إظهار شاشة النتائج
+                gameArea.style.display = 'none';
+                results.style.display = 'block';
+            } else {
+                // إذا كانت المرحلة الأولى، ابدأ المرحلة الثانية تلقائياً
+                startStage(2);
             }
-            
-            // إظهار شاشة النتائج
-            gameArea.style.display = 'none';
-            results.style.display = 'block';
         }
         
         // إعادة تعيين اللعبة
